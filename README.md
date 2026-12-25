@@ -21,6 +21,11 @@ python3 main.py
 
 Copies `artwork.png` to `/output/artwork.png` (and `/output/entry.png`),
 verifying the PNG signature and 1024x1024 IHDR dimensions with the standard
-library only.
+library only. If `/output` is unwritable it falls back to `./output/` beside
+`main.py`.
 
-Verification: `python3 main.py` (any cwd) walks every PNG chunk CRC, checks 1024x1024 and the 1 MiB cap, copies to `/output/artwork.png` + `/output/entry.png`, and SHA-256-verifies both copies.
+Verification: `python3 main.py` (any cwd) walks every PNG chunk CRC (13
+chunks: IHDR, PLTE, IDATx10, IEND), checks 1024x1024, 8-bit depth, and the
+1 MiB cap, copies to `/output/artwork.png` + `/output/entry.png`, and
+SHA-256-verifies both copies. `python3 main.py --self-test` additionally
+proves a deliberately corrupted copy is rejected by the CRC check.
